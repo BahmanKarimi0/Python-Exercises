@@ -13,7 +13,7 @@ def time_execution(func):
             with open("execution_times.txt", "a", encoding="utf-8") as f:
                 f.write(
                     f"Function {func.__name__} took approximately "
-                    f"{total_time:.1f} second{'s' if total_time !=1 else ''}\n")
+                    f"{total_time:.1f} second{'s' if total_time != 1 else ''}\n")
         except IOError:
             pass
         return value

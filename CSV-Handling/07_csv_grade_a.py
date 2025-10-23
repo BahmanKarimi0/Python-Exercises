@@ -2,7 +2,7 @@ import csv
 
 try:
     with (open("students.csv", "r", encoding="utf-8") as rf,
-          open("grade_a_students.csv", "w", encoding="utf-8",newline="") as wf):
+          open("grade_a_students.csv", "w", encoding="utf-8", newline="") as wf):
         reader = csv.DictReader(rf)
         students = list(reader)
         if students:
