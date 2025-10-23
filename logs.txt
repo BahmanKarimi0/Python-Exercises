@@ -1,0 +1,8 @@
+INFO|System started
+ERROR|Failed to connect
+INFO|User logged in
+INFO|Hello world
+INFO|System started
+ERROR|Failed to connect
+INFO|User logged in
+INFO|Hello world

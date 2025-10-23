@@ -1,0 +1,40 @@
+{
+    "cache": [
+        {
+            "function_name": "multiply",
+            "args": [
+                2,
+                3
+            ],
+            "result": 6,
+            "timestamp": 246722.064262378
+        },
+        {
+            "function_name": "multiply",
+            "args": [
+                4,
+                5
+            ],
+            "result": 20,
+            "timestamp": 246723.065875344
+        },
+        {
+            "function_name": "multiply",
+            "args": [
+                2,
+                3
+            ],
+            "result": 6,
+            "timestamp": 246961.549090995
+        },
+        {
+            "function_name": "multiply",
+            "args": [
+                4,
+                5
+            ],
+            "result": 20,
+            "timestamp": 246962.55027863
+        }
+    ]
+}

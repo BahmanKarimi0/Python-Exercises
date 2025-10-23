@@ -84,19 +84,24 @@ def recorder(csv_file):
             raise
 
 
-s = source("transactions.txt")
-v = validator()
-a = analyzer("sale")
-r = recorder("sales.csv")
+if __name__ == "__main__":
+    s = source("transactions.txt")
+    v = validator()
+    a = analyzer("sale")
+    r = recorder("sales.csv")
 
-next(r)
-next(a)
-next(v)
-for item in s:
-    valid_item = v.send(item)
-    if valid_item is not None:
-        analyzed_item = a.send(valid_item)
-        if analyzed_item is not None:
-            r.send(analyzed_item)
-            next(r)
-print(r.send("stats"))
+    next(r)
+    next(a)
+    next(v)
+    try:
+        for item in s:
+            valid_item = v.send(item)
+            if valid_item is not None:
+                analyzed_item = a.send(valid_item)
+                if analyzed_item is not None:
+                    r.send(analyzed_item)
+                    next(r)
+    except FileNotFoundError:
+        # Source file missing; skip runtime example
+        pass
+    print(r.send("stats"))

@@ -58,6 +58,11 @@ def divide_numbers(a, b):
     return a / b
 
 
-divide_numbers(20, 2)
-divide_numbers(5, 2)
-divide_numbers(10, 0)
+if __name__ == "__main__":
+    divide_numbers(20, 2)
+    divide_numbers(5, 2)
+    try:
+        divide_numbers(10, 0)
+    except Exception:
+        # Demonstrate error logging without crashing when run as a script
+        pass

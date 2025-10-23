@@ -1,0 +1,2 @@
+Function slow_sum took approximately 1.0 seconds
+Function slow_sum took approximately 1.0 seconds

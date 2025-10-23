@@ -64,4 +64,9 @@ def unstable_operation():
     return "Success"
 
 
-unstable_operation()
+if __name__ == "__main__":
+    try:
+        unstable_operation()
+    except ValueError:
+        # All attempts failed; avoid raising during example run
+        pass

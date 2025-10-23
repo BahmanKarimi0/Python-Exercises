@@ -1,0 +1,4 @@
+Function add_numbers called with args: (1, 2)
+Function add_numbers called with args: (1, 3)
+Function add_numbers called with args: (1, 2)
+Function add_numbers called with args: (1, 3)
