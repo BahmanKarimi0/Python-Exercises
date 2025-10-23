@@ -1,0 +1,6 @@
+[
+    {"username": "admin", "allowed": true},
+    {"username": "user1", "allowed": true},
+    {"username": "guest", "allowed": false},
+    {"username": "moderator", "allowed": true}
+]

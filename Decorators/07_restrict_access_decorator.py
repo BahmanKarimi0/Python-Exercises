@@ -4,7 +4,7 @@ import json
 
 def restrict_access(func):
     @wraps(func)
-    def wrppaer(*args, **kwargs):
+    def wrapper(*args, **kwargs):
         allowed = False
         try:
             with (open('users.json', 'r', encoding='utf-8') as read_f,
@@ -25,7 +25,7 @@ def restrict_access(func):
         except (FileNotFoundError, IOError):
             pass
 
-    return wrppaer
+    return wrapper
 
 
 @restrict_access
