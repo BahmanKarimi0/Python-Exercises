@@ -26,6 +26,11 @@ def divide(x, y):
     return x / y
 
 
-print(divide(10, 2))
-print(divide(5, 0))
+if __name__ == "__main__":
+    print(divide(10, 2))
+    try:
+        print(divide(5, 0))
+    except Exception:
+        # Expected failure case; do not crash example execution
+        pass
 

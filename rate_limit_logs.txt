@@ -1,0 +1,14 @@
+[2025-10-23T11:13:30.283863Z] [fetch_data] Call #1 within window - allowed
+[2025-10-23T11:13:30.284323Z] [fetch_data] Call #2 within window - allowed
+[2025-10-23T11:13:30.284535Z] [fetch_data] Call #3 within window - allowed
+[2025-10-23T11:13:30.284876Z] [fetch_data] Call #4 within window - allowed
+[2025-10-23T11:13:30.285046Z] [fetch_data] Call #5 within window - allowed
+[2025-10-23T11:13:30.285197Z] [fetch_data] Call #6 within window - blocked
+[2025-10-23T11:13:30.285350Z] [fetch_data] Call #7 within window - blocked
+[2025-10-23T11:17:29.768791Z] [fetch_data] Call #1 within window - allowed
+[2025-10-23T11:17:29.769069Z] [fetch_data] Call #2 within window - allowed
+[2025-10-23T11:17:29.772409Z] [fetch_data] Call #3 within window - allowed
+[2025-10-23T11:17:29.772708Z] [fetch_data] Call #4 within window - allowed
+[2025-10-23T11:17:29.772937Z] [fetch_data] Call #5 within window - allowed
+[2025-10-23T11:17:29.773084Z] [fetch_data] Call #6 within window - blocked
+[2025-10-23T11:17:29.773278Z] [fetch_data] Call #7 within window - blocked

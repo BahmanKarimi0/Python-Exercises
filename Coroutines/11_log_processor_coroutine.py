@@ -53,14 +53,20 @@ def log_writer(txt_file):
             raise
 
 
-r = log_reader("logs.txt")
-f = log_filter("ERROR")
-w = log_writer("errors.txt")
-next(w)
-next(f)
-next(r)
-for item in r:
-    filtered_item = f.send(item)
-    if filtered_item:
-        w.send(filtered_item)
-print(w.send("count"))
+if __name__ == "__main__":
+    r = log_reader("logs.txt")
+    f = log_filter("ERROR")
+    w = log_writer("errors.txt")
+    next(w)
+    next(f)
+    try:
+        next(r)
+    except StopIteration:
+        # No data to read; safe to exit
+        pass
+    else:
+        for item in r:
+            filtered_item = f.send(item)
+            if filtered_item:
+                w.send(filtered_item)
+        print(w.send("count"))

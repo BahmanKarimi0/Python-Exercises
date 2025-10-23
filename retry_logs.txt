@@ -1,0 +1,15 @@
+[2025-10-23T11:13:17.637704Z] [unreliable_operation] Attempt #1 - failure: ValueError: Operation failed
+[2025-10-23T11:13:19.638188Z] [unreliable_operation] Attempt #2 - success
+[2025-10-23T11:13:20.644916Z] [unstable_operation] Attempt 1 failed with error: Operation failed - Retrying in 1 seconds
+[2025-10-23T11:13:21.645219Z] [unstable_operation] Attempt 2 failed with error: Operation failed - Retrying in 2 seconds
+[2025-10-23T11:13:23.645820Z] [unstable_operation] Attempt 3 failed with error: Operation failed - All attempts failed
+Attempt 1 for divide failed: division by zero
+Attempt 2 for divide failed: division by zero
+Attempt 3 for divide failed: division by zero
+[2025-10-23T11:17:19.756008Z] [unreliable_operation] Attempt #1 - failure: ValueError: Operation failed
+[2025-10-23T11:17:21.756364Z] [unreliable_operation] Attempt #2 - failure: ValueError: Operation failed
+[2025-10-23T11:17:23.756989Z] [unreliable_operation] Attempt #3 - success
+Attempt 1 for divide failed: division by zero
+[2025-10-23T11:20:17.799967Z] [unstable_operation] Attempt 1 succeeded
+Attempt 2 for divide failed: division by zero
+Attempt 3 for divide failed: division by zero
