@@ -28,9 +28,9 @@ def analyze_keywords(filename: str, min_length: int, min_count: int) -> Union[di
                 final_keywords[word] = count
         return final_keywords
     except FileNotFoundError:
-        return {"Error": "File not found"}
+        return {"ERROR": "File not found"}
     except Exception as e:
-        return {"Error": str(e)}
+        return {"ERROR": str(e)}
 
 
 print(analyze_keywords("logs.txt", 4, 2))

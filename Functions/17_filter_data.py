@@ -7,9 +7,9 @@ def filter_data(filename: str, keyword: str) -> Union[list[str], dict[str, str]]
             filtered_data = [line for line in f if keyword.casefold() in line.casefold()]
         return filtered_data
     except FileNotFoundError:
-        return {"Error": "File Not Found"}
+        return {"ERROR": "File not found"}
     except Exception as e:
-        return {"Error": f"{e}"}
+        return {"ERROR": str(e)}
 
 
 print(filter_data("data.txt", "temperature"))

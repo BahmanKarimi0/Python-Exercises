@@ -1,4 +1,4 @@
-def find_max(lst: list["int"]) -> int:
+def find_max(lst: list[int]) -> int:
     max_val = float("-inf")
     for num in lst:
         if num > max_val:

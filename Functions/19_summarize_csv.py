@@ -4,27 +4,33 @@ from typing import Union
 
 def summarize_csv(filename: str, column_name: str) -> Union[dict[str, Union[int, float]], dict[str, str]]:
     try:
-        summarize: dict[str, Union[int, float]] = {"sum": 0, "count": 0}
         with open(filename, 'r', encoding="utf-8") as f:
-            sales = csv.DictReader(f)
-            sum_sales: float = 0
-            count: int = 0
-            for sale in sales:
-                try:
-                    sum_sales += float(sale[column_name])
-                    count += 1
-                except:
-                    continue
-            if sum_sales.is_integer():
-                sum_sales = int(sum_sales)
+            reader = csv.DictReader(f)
+            # Validate the requested column exists in the CSV header
+            if not reader.fieldnames or column_name not in reader.fieldnames:
+                return {"ERROR": f"Missing {column_name} key"}
 
-            summarize["sum"] = sum_sales
-            summarize["count"] = count
-        return summarize
+            sum_sales: float = 0.0
+            count: int = 0
+            for row in reader:
+                value = row.get(column_name)
+                if value is None or value == "":
+                    continue
+                try:
+                    sum_sales += float(value)
+                    count += 1
+                except ValueError:
+                    # Ignore non-numeric values as specified
+                    continue
+
+            if sum_sales.is_integer():
+                result_sum: Union[int, float] = int(sum_sales)
+            else:
+                result_sum = round(sum_sales, 2) if isinstance(sum_sales, float) else sum_sales
+
+            return {"sum": result_sum, "count": count}
     except FileNotFoundError:
         return {"ERROR": "File not found"}
-    except KeyError:
-        return {"ERROR": f"Missing {column_name} key"}
     except Exception as e:
         return {"ERROR": str(e)}
 

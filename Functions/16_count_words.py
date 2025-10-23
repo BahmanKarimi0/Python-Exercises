@@ -12,9 +12,9 @@ def count_words(filename: str) -> dict[str, Union[int, str]]:
                     word_counts[word] = word_counts.get(word, 0) + 1
         return word_counts
     except FileNotFoundError:
-        return {"ERROR": "File not found"}
+        return {"error": "File not found"}
     except Exception as e:
-        return {"ERROR": f"Error: {e}"}
+        return {"error": f"{e}"}
 
 
 print(count_words("sample.txt"))

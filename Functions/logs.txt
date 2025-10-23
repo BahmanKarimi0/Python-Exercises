@@ -1,0 +1,4 @@
+Database error on server1
+Data input failed
+Database connection lost
+Server1 crashed with data
