@@ -2,35 +2,43 @@ import json
 import csv
 
 
-def calculate_region_product_profit(json_filename, csv_filename, output_filename):
+def calculate_region_product_profit(json_filename: str, csv_filename: str, output_filename: str):
     try:
         with (open(json_filename, "r", encoding="utf-8") as r_jsonfile,
               open(csv_filename, "r", encoding="utf-8") as r_csvfile):
             orders = json.load(r_jsonfile)
             products = list(csv.DictReader(r_csvfile))
 
-            all_region = {order['region'] for order in orders}
+            all_regions = sorted({order['region'] for order in orders})
             if orders and products:
-                product_sells = {}
+                # Build a lookup for unit cost per product
+                unit_cost_by_product: dict[str, float] = {}
+                for p in products:
+                    unit_cost_by_product[p["product_id"]] = float(p["unit_cost"]) if p.get("unit_cost") not in (None, "") else 0.0
+
+                # Aggregate profit per product per region: sum(amount - unit_cost) for each order
+                profit_totals: dict[str, dict[str, float]] = {}
                 for order in orders:
                     product_id = order["product_id"]
-                    amount = order["amount"]
+                    amount = float(order["amount"])
                     region = order["region"]
-                    product_sells[product_id] = product_sells.get(product_id, {})
-                    product_sells[product_id][region] = product_sells[product_id].get(region, 0) + float(amount)
+                    unit_cost = unit_cost_by_product[product_id]
+                    profit = amount - unit_cost
+                    region_totals = profit_totals.setdefault(product_id, {})
+                    region_totals[region] = region_totals.get(region, 0.0) + profit
 
                 region_product_profit = []
                 for product in products:
                     product_id = product["product_id"]
-                    all_products = product_sells.get(product_id, {})
-                    for region in all_region:
-                        profit = all_products.get(region, 0)
-                        if profit:
-                            total_profit = profit - float(product['unit_cost'])
-                        else:
-                            total_profit = 0
-                        region_product_profit.append(
-                            {'region': region, 'product_id': product_id, 'name': product['name'], 'total_profit': total_profit})
+                    totals_for_product = profit_totals.get(product_id, {})
+                    for region in all_regions:
+                        total_profit = totals_for_product.get(region, 0.0)
+                        region_product_profit.append({
+                            'region': region,
+                            'product_id': product_id,
+                            'name': product['name'],
+                            'total_profit': total_profit,
+                        })
 
                 with open(output_filename, "w", encoding="utf-8", newline="") as output_file:
                     writer = csv.DictWriter(output_file, fieldnames=['region', 'product_id', 'name', 'total_profit'])
@@ -54,5 +62,6 @@ def calculate_region_product_profit(json_filename, csv_filename, output_filename
 
 
 
-print(calculate_region_product_profit("orders.json", "products.csv", "region_product_profit.csv"))
+if __name__ == "__main__":
+    print(calculate_region_product_profit("orders.json", "products.csv", "region_product_profit.csv"))
 

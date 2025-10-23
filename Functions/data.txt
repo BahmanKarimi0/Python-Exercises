@@ -1,0 +1,4 @@
+Temperature: 25C
+Humidity: 60%
+Temperature: 30C
+Pressure: 1013hPa
