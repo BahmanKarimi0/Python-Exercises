@@ -22,13 +22,16 @@ def log_reader(filename):
 
 
 def log_filter(level):
+    filtered_item = None
     while True:
         try:
-            item = yield
-            if item['level'] == level:
-                yield item
+            item = yield filtered_item
+            if item and item['level'] == level:
+                filtered_item = item
             else:
-                print('Invalid log')
+                if item:
+                    print('Invalid log')
+                filtered_item = None
         except GeneratorExit:
             print('log_filter coroutine closed')
             raise

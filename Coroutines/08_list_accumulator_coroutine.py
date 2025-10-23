@@ -4,7 +4,7 @@ def list_accumulator(filename):
         try:
             value = yield
             while value == 'average':
-                yield sum(number)/len(number) if number else 0.0
+                value = yield sum(number)/len(number) if number else 0.0
             if value and isinstance(value, list) and all(isinstance(x, (int,float)) for x in value):
                 try:
                     with open(filename, 'a', encoding='utf-8') as f:
@@ -16,6 +16,7 @@ def list_accumulator(filename):
                 print("Invalid list")
         except GeneratorExit:
             print("list_accumulator coroutine closed")
+            raise
 
 
 def sample_lists():

@@ -1,0 +1,3 @@
+[2025-10-23T11:13:14.682957Z] [modify_data] [admin] Access granted
+[2025-10-23T11:13:14.683540Z] [modify_data] [editor] Access denied
+[2025-10-23T11:13:14.683862Z] [modify_data] [viewer] Access denied
