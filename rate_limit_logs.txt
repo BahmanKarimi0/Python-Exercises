@@ -1,0 +1,7 @@
+[2025-10-23T11:21:59.156414Z] [fetch_data] Call #1 within window - allowed
+[2025-10-23T11:21:59.156842Z] [fetch_data] Call #2 within window - allowed
+[2025-10-23T11:21:59.157156Z] [fetch_data] Call #3 within window - allowed
+[2025-10-23T11:21:59.160799Z] [fetch_data] Call #4 within window - allowed
+[2025-10-23T11:21:59.161129Z] [fetch_data] Call #5 within window - allowed
+[2025-10-23T11:21:59.161274Z] [fetch_data] Call #6 within window - blocked
+[2025-10-23T11:21:59.161452Z] [fetch_data] Call #7 within window - blocked

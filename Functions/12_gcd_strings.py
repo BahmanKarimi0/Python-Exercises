@@ -24,7 +24,7 @@ print(gcd_strings("ABCABC", "ABC"))       # "ABC"
 print(gcd_strings("AB", "ABABABABAB"))    # "AB"
 print(gcd_strings("ABAB", "ABABABAB"))    # "AB"
 print(gcd_strings("ABAB", "ABABAB"))      # "AB"
-print(gcd_strings("AACBBC", "AACBBCAACBBC"))   # "AABBC"
+print(gcd_strings("AACBBC", "AACBBCAACBBC"))   # "AACBBC"
 print(gcd_strings("LEET", "CODE"))        # ""
 
 

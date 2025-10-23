@@ -10,8 +10,8 @@ def rate_limiter(limit, windows):
         attempt = 0
         @wraps(func)
         def wrapper(*args, **kwargs):
-            global result
             nonlocal call_time, attempt
+            result = None
             rate_limit_stats = {'allowed': 0, 'blocked': 0}
             rate_stats = "allowed"
 

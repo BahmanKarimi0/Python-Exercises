@@ -1,0 +1,14 @@
+{
+    "admin": {
+        "granted": 1,
+        "denied": 0
+    },
+    "editor": {
+        "granted": 0,
+        "denied": 1
+    },
+    "viewer": {
+        "granted": 0,
+        "denied": 1
+    }
+}
